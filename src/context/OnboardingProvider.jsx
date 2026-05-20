@@ -9,22 +9,32 @@ const initialCompleted = {
 
 export function OnboardingProvider({ children }) {
   const [completed, setCompleted] = useState(initialCompleted);
+  const [sentEmailIds, setSentEmailIds] = useState([]);
 
   const completeStep = useCallback((step) => {
     setCompleted((prev) => ({ ...prev, [step]: true }));
   }, []);
 
+  const sendEmail = useCallback((emailId) => {
+    setSentEmailIds((prev) =>
+      prev.includes(emailId) ? prev : [...prev, emailId],
+    );
+  }, []);
+
   const resetFlow = useCallback(() => {
     setCompleted(initialCompleted);
+    setSentEmailIds([]);
   }, []);
 
   const value = useMemo(
     () => ({
       completed,
+      sentEmailIds,
       completeStep,
+      sendEmail,
       resetFlow,
     }),
-    [completed, completeStep, resetFlow],
+    [completed, sentEmailIds, completeStep, sendEmail, resetFlow],
   );
 
   return (
