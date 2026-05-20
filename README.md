@@ -35,6 +35,19 @@ Runs `vite build` then `vite preview`. Output: **`dist/`** (gitignored). `vite.c
 
 State is **in-memory** (React context); refresh resets progress.
 
+## Email automation prototype
+
+The hub includes an in-memory email sequence for the onboarding funnel:
+
+- welcome email when the account enters the flow;
+- KYC reminder while identity is pending;
+- payment reminder after KYC;
+- first application reminder after payment;
+- activation confirmation when all steps are complete.
+
+Emails are previewed and marked as "sent" locally only. The prototype does
+not connect to a real email provider or store user data.
+
 ## Product reference
 
 - PRD (sibling repo path when available): `repos/cursor-para-pms/case arenacash/create-prd.md`

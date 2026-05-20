@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { EmailAutomationPanel } from '../components/EmailAutomationPanel';
 import { useOnboarding } from '../context/useOnboarding';
 
 function CheckRow({ done, label }) {
@@ -98,6 +99,8 @@ export function HubPage() {
           motivos top de tickets do dia 1.
         </p>
       </div>
+
+      <EmailAutomationPanel />
     </>
   );
 }
